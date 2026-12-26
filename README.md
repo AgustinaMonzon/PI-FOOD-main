@@ -1,4 +1,4 @@
-#🥗PiFood
+# 🥗 PI-FOOD
 
 **Aplicación web para explorar, buscar, filtrar y crear recetas de cocina.**
 
