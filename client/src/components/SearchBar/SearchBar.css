@@ -1,32 +1,51 @@
-
-.buttonSearch {
-    font-size: 15px;
-    height: 30px;
-    width:80px;
-    background-color:  #063e04;
-    border-radius: 0.4vw;
-    color: aliceblue;
-    position: absolute;
-    top: 2.3%;
-    left: 63%;
-    cursor: pointer;
-  transition-duration: 0.4s;
-  }
-.buttonSearch:hover {
-  background-color:  #041803;
-  border-radius: 0.4vw;
-  border-color:  #063e04;
+.navbar_searchbar > div {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-  #inputName {
-    border-radius: 2px;
-    height: 25px;
-    width: 140px;
-    margin-top: 0px;
-    padding-left: 5px;
-    position: absolute;
-    top: 2.5%;
-    left: 69%;
-    color:black
-    
-  }
+#inputName {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  padding: 0 16px;
+  margin: 0;
+  border: 1px solid #cfd5c8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #294c34;
+  font-size: 14px;
+  outline: none;
+}
+
+#inputName:focus {
+  border-color: #294c34;
+  box-shadow: 0 0 0 2px rgba(41, 76, 52, 0.14);
+}
+
+#inputName::placeholder {
+  color: #7c8779;
+}
+
+.buttonSearch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 85px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #294c34;
+  border-radius: 10px;
+  background: #294c34;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.buttonSearch:hover {
+  background: #416b49;
+}

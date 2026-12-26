@@ -1,138 +1,336 @@
-@import url('https://fonts.googleapis.com/css2? family= Fasthand & display=swap');
-.recipeContainer {
-    border: initial;
-    width: 90%;
-    height: 70vw;
-    margin: 15px 0px 0px 200px;
-    padding: 5px;
-    border-radius: 20px;
-    box-shadow: 5px 2px 15px 0px rgb(195, 194, 194);
-    background: url("https://phonoteka.org/uploads/posts/2021-05/1620158767_7-phonoteka_org-p-pripravi-fon-8.jpg");
-    backdrop-filter: blur(200px);
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: stretch;
-    align-content: stretch;
-    opacity: 0.95;
-  }
-  
-  #buttonReturn {
-    background-color: #ffffff;
-    border-radius: 4px;
-    border: solid 1px rgb(12, 52, 8);
-    width: 150px;
-    font-size: 30px;
-    margin-top: 10px;
-    cursor: pointer;
-    padding: 4px;
-    transition: all 0.3s ease 0s;
-    position: absolute;
-    bottom: 2vw;
-    left: 50%
-  }
-  #buttonReturn:hover {
-    background-color: rgb(7, 94, 13);
-    color: antiquewhite;
-    
-  }
-  .recipeContainer2 {
-    position: relative;
-    right: 100px;
-    border-radius: 10px;
-    width: 335px;
-    height: 67vw;
-    margin-top: 0.5px;
-    background-color: #c0ad8e9e;
-    box-shadow: 0px 3px 10px 2.5px #fafafa;
-    
-    
-    }
-  .recipeDetail_text1 {
-    margin-left: 0px;
-    position:relative;
-    right: 50px;
-    border-radius: 10px;
-    font-size: 17px;
-    width: 70%;
-    height: 95%;
-    background-color: #c0ad8e9e;
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter:blur(3px) ;
-    text-align: justify;
-    color: #052f03;
-   
-  }
-#Preparation{
-  font-size: 20px;
-    margin-top: 7px;
-    margin-bottom: 7px;
-     font-family: 'Fasthand', cursive;
+
+/* =====================================
+   PÁGINA DE DETALLE - HENRY FOOD
+===================================== */
+
+.recipe-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 42px clamp(18px, 5vw, 72px);
+  background: #f7f5ef;
+  color: #294c34;
+  font-family: Arial, sans-serif;
 }
-  #title {
-    font-size: 30px;
-    margin-bottom: 7px;
-    font-family: 'Fasthand', cursive;
-  }
-  #title2 {
-    font-size: 30px;
-    margin-top: 7px;
-    margin-bottom: 7px;
-     font-family: 'Fasthand', cursive;
-  }
-#ingredients{
-  font-size: 30px;
-    margin-top: 7px;
-    margin-bottom: 7px;
-     font-family: 'Fasthand', cursive;
+
+.recipe-detail {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 30px;
 }
-  .body {
-    font-family: 'Fasthand', cursive;
-  }
-#Recipe{
-  text-align: center;
-  font-size: 35px;
-    margin-bottom: 7px;
-    font-family: 'Fasthand', cursive;
-    text-decoration:underline;
+
+/* =====================================
+   PANEL LATERAL
+===================================== */
+
+.recipe-sidebar {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e8df;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(41, 76, 52, 0.06);
 }
-  #body2 {
-    font-family: 'Fasthand', cursive;
-  }
-  
-  
-  .recipeContainer2 h2 {
-    color: #052f03;
-    padding: 5px;
-    font-size: 17px;
-    font-family:'Fasthand', cursive;
-  
-  }
-  .recipeContainer2 h1 {
-    color: #052f03;
-    padding: 5px 6px 0px 6px;
-    font-size: 33px;
-    font-family: 'Fasthand', cursive;
+
+.recipe-image {
+  width: 100%;
+  height: 245px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #e7eadf;
+}
+
+.recipe-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipe-sidebar h1 {
+  margin: 22px 0;
+  color: #294c34;
+  font-size: clamp(23px, 2.2vw, 29px);
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Datos principales */
+
+.recipe-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.recipe-stat {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: #f7f8f4;
+  border: 1px solid #edf0e9;
+  border-radius: 9px;
+}
+
+.recipe-stat span {
+  color: #718071;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recipe-stat strong {
+  color: #294c34;
+  font-size: 15px;
+  text-align: right;
+}
+
+/* Categorías */
+
+.recipe-categories {
+  margin-top: 27px;
+  padding-top: 21px;
+  border-top: 1px solid #e8ebe3;
+}
+
+.recipe-categories h3 {
+  margin: 0 0 12px;
+  color: #294c34;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.recipe-categories h3:not(:first-child) {
+  margin-top: 23px;
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.recipe-tags span {
+  display: inline-block;
+  padding: 7px 11px;
+  background: #edf1e8;
+  border: 1px solid #dce4d7;
+  border-radius: 20px;
+  color: #416b49;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.recipe-content {
+  min-width: 0;
+  padding: 34px;
+  background: #fff;
+  border: 1px solid #e5e8df;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(41, 76, 52, 0.06);
+}
+
+.recipe-section {
+  margin-bottom: 34px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #edf0e9;
+}
+
+.recipe-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Pequeños títulos superiores */
+
+.recipe-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #82917b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Títulos */
+
+.recipe-section h2 {
+  margin: 0 0 20px;
+  color: #294c34;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Ingredientes */
+
+.recipe-ingredients,
+.recipe-steps {
+  margin: 0;
+  padding-left: 23px;
+  color: #4c594d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.recipe-ingredients li,
+.recipe-steps li {
+  padding: 4px 0 4px 5px;
+}
+
+.recipe-ingredients li::marker,
+.recipe-steps li::marker {
+  color: #416b49;
+  font-weight: 700;
+}
+
+/* Descripción */
+
+.recipe-summary {
+  margin: 0;
+  color: #596459;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+/* Datos faltantes */
+
+.recipe-unavailable {
+  margin: 0;
+  padding: 15px 17px;
+  background: #f7f8f4;
+  border-left: 3px solid #91a88d;
+  border-radius: 5px;
+  color: #758174;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   VOLVER
+===================================== */
+
+.recipe-return {
+  width: 100%;
+  max-width: 1180px;
+  margin: 25px auto 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+#buttonReturn {
+  min-height: 43px;
+  padding: 0 21px;
+  background: #294c34;
+  color: #fff;
+  border: 1px solid #294c34;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#buttonReturn:hover {
+  background: #416b49;
+  transform: translateY(-1px);
+}
+
+/* =====================================
+   CARGA
+===================================== */
+
+.recipe-loading {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: #f7f5ef;
+  color: #294c34;
+  font-size: 16px;
+}
+
+.recipe-loading img {
+  width: min(180px, 45vw);
+  height: auto;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 850px) {
+  .recipe-detail {
+    grid-template-columns: 1fr;
+    max-width: 650px;
   }
 
-.textito{
-  font-size: 10px;
-  font-family: 'Fasthand', cursive;
-}
-  #img{
-    position: absolute;
-    top: 30%;
-    left: 38%;
-    height: 22vw;
-    width: 22vw;
+  .recipe-image {
+    height: 300px;
   }
-  
-  #not_found2{
-    position: absolute;
-    top: 38%;
-    left: 43.5%;
-    color: rgba(0, 0, 0, 0.911);
+
+  .recipe-content {
+    padding: 28px;
+  }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 480px) {
+  .recipe-page {
+    padding: 20px 13px;
+  }
+
+  .recipe-sidebar,
+  .recipe-content {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .recipe-image {
+    height: 220px;
+  }
+
+  .recipe-sidebar h1 {
     font-size: 23px;
   }
-  
+
+  .recipe-stat {
+    padding: 12px;
+  }
+
+  .recipe-section h2 {
+    font-size: 21px;
+  }
+
+  .recipe-section {
+    margin-bottom: 27px;
+    padding-bottom: 24px;
+  }
+
+  .recipe-return {
+    justify-content: center;
+  }
+
+  #buttonReturn {
+    width: 100%;
+  }
+}

@@ -1,30 +1,22 @@
+
 const { Router } = require("express");
 const { Diet } = require("../db");
-const axios = require("axios");
+
 const router = Router();
-const { API_Key } = process.env;
 
 router.get("/", async (req, res) => {
   try {
-    const info = await axios.get(
-      `https://api.spoonacular.com/recipes/complexSearch?apiKey=${API_Key}&addRecipeInformation=true&number=100`
-    );
-    const types = info.data?.results.map((e) => e.diets);
-    const newTypes = types.flat().concat("vegetarian", "ketogenic");
-    const finalTypes = [...new Set(newTypes)];
+    const diets = await Diet.findAll({
+      order: [["title", "ASC"]],
+    });
 
-    console.log("SOY NEW TYPESSSS", newTypes);
-    // console.log(dishTypes);
-    for (let element in finalTypes) {
-      Diet.findOrCreate({
-        where: { title: finalTypes[element] },
-      });
-    }
-
-    const newDiets = await Diet.findAll();
-    res.status(200).json(newDiets);
+    res.status(200).json(diets);
   } catch (error) {
-    console.log(error);
+    console.error("Error al obtener las dietas:", error);
+    res.status(500).json({
+      error: "No se pudieron obtener las dietas.",
+    });
   }
 });
+
 module.exports = router;

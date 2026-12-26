@@ -1,110 +1,120 @@
+:root {
+  --verde-base: #294c34;
+  --verde-hover: #416b49;
+  --verde-focus: #91a88d;
+  --fondo-pagina: #f7f5ef;
+  --fondo-filtros: #e7eadf;
+  --borde-filtros: #d9dfd0;
+}
+
 .home {
-  margin: auto;
-  background: url("https://corporate.unioncoop.ae/wp-content/uploads/2018/04/267973-P55Y9G-211111.jpg");
-  background-attachment: fixed;
+  width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 24px clamp(16px, 4vw, 56px);
+  background: var(--fondo-pagina);
+}
+
+.home > div:not(.navbar) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: var(--fondo-filtros);
+  border: 1px solid var(--borde-filtros);
+  border-radius: 14px;
+}
+
+.filtros,
+.home > div:not(.navbar) > div:last-child {
+  display: contents;
+}
+
+.filtro1,
+.filtro2,
+.filtro3,
+.Filtro4,
+.like {
+  box-sizing: border-box;
+  min-width: 145px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--verde-base);
+  border-radius: 8px;
+  background: var(--verde-base);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.filtro1:hover,
+.filtro2:hover,
+.filtro3:hover,
+.Filtro4:hover,
+.like:hover {
+  background: var(--verde-hover);
+  border-color: var(--verde-hover);
+}
+
+.filtro1:focus-visible,
+.filtro2:focus-visible,
+.filtro3:focus-visible,
+.Filtro4:focus-visible,
+.like:focus-visible {
+  outline: 2px solid var(--verde-focus);
+  outline-offset: 3px;
+}
+
+#not_found {
+  margin: 40px auto;
+  color: #8b4037;
+  font-size: 18px;
+  text-align: center;
+}
+
+#not_found2 {
+  text-align: center;
+  color: #52634f;
+  font-size: 16px;
+}
+
+#img {
+  display: block;
+  width: min(180px, 45vw);
   height: auto;
-  background-size: cover;
-  background-position: center;
-  background-repeat: repeat;
-}
-  
-.filtros {
-  gap: 7rem;
-  background-color: #fbeedcba;
-  height: 4vw;
-  height: 2.5vw;
-  opacity: 0.9;
+  margin: 30px auto;
 }
 
-.filtro1 {
-  font-size: 13px;
-  height: 28px;
-  width: 108px;
-  background-color:rgb(53, 128, 26); 
-  color: aliceblue;
-  position: absolute;
-  top: 9.2%;
-  left: 23.6%;
-  cursor: pointer;
-  border-radius: 0.4vw;
-}
-.filtro2 {
-  font-size: 13px;
-  height: 28px;
-  width: 130px;
-  background-color:rgb(53, 128, 26); 
-  border-radius: 0.4vw;
-  color: aliceblue;
-  position: absolute;
-  top: 9.2%;
-  left: 63%;
-  cursor: pointer;
-}
-.filtro3 {
-  font-size: 13px;
-  height: 28px;
-  width: 160px;
-  background-color:rgb(53, 128, 26); 
-  color: aliceblue;
-  border-radius: 0.4vw;
-  color: aliceblue;
-  position: absolute;
-  top: 9.2%;
-  left: 41%;
-  cursor: pointer;
+.paginado {
+  padding: 10px 16px;
+  background: var(--fondo-pagina);
 }
 
-.Filtro4{
-  font-size: 13px;
-  height: 28px;
-  width: 160px;
-  background-color:rgb(53, 128, 26); 
-  color: aliceblue;
-  border-radius: 0.4vw;
-  color: aliceblue;
-  position: absolute;
-  cursor: pointer;
-  top: 9.2%;
-  left:9%;
-}
-.like{
-  font-size: 13px;
-  height: 28px;
-  width: 160px;
-  background-color:rgb(53, 128, 26); 
-  color: aliceblue;
-  border-radius: 0.4vw;
-  color: aliceblue;
-  position: absolute;
-  cursor: pointer;
-  top: 9.2%;
-  left: 75%;
-}
-#not_found{
-  color: rgba(255, 0, 0, 0.911);
-  font-size: 23px;
-  background-color:rgb(123, 118, 111);
-  border-radius: 0.4vw;
-  height: 48px;
-  width: 188px;
-  padding: 0.7vw;
-  position: absolute;
-  top: 20%;
-  left: 40%;
-}
+@media (max-width: 600px) {
+  .home {
+    padding: 18px 14px;
+  }
 
-#not_found2{
-  position: absolute;
-  top: 38%;
-  left: 43.5%;
-  color: rgba(0, 0, 0, 0.911);
-  font-size: 23px;
-}
+  .home > div:not(.navbar) {
+    padding: 12px;
+    gap: 9px;
+  }
 
-#img{
-  position: absolute;
-  top: 30%;
-  left: 39.5%;
-  height: 15vw;
-  width: 15vw;
+  .filtro1,
+  .filtro2,
+  .filtro3,
+  .Filtro4,
+  .like {
+    flex: 1 1 135px;
+    min-width: 0;
+    font-size: 12px;
+  }
 }

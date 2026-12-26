@@ -28,7 +28,7 @@ export default function SearchBar() {
       <input
         id="inputName"
         type="text"
-        placeholder="Search..."
+        placeholder="Buscar receta..."
         onChange={(e) => handleInputChange(e)}
       />
       <button
@@ -36,7 +36,7 @@ export default function SearchBar() {
         type="submit"
         onClick={(e) => handleSubmit(e)}
       >
-        Search
+       Buscar
       </button>
     </div>
   );

@@ -39,7 +39,7 @@ function rootReducer(state = initialState, action) {
     case "FILTER_BY_DISHTYPES":
       const allRecipes1 = state.allRecipes;
       const statusFil =
-        action.paylod === "all"
+        action.payload === "all"
           ? allRecipes1
           : allRecipes1.filter((e) =>
               e.dishTypes.find((e) => e.includes(action.payload))

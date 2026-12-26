@@ -1,39 +1,7 @@
 const { Recipe, Diet } = require("../db");
-const axios = require("axios");
-const { API_Key } = process.env;
-
-const getApiInfo = async () => {
-  try {
-    const apiUrl = await axios.get(
-      `https://api.spoonacular.com/recipes/complexSearch?apiKey=${API_Key}&addRecipeInformation=true&number=100`
-    );
-    const apiData = apiUrl.data?.results.map((e) => {
-      return {
-        title: e.title,
-        id: e.id,
-        summary: e.summary,
-        steps: e.analyzedInstructions[0]?.steps.map((e) => e.step),
-        spoonacularScore: e.spoonacularScore,
-        healthScore: e.healthScore,
-        diets: e.diets,
-        image: e.image,
-        dishTypes: e.dishTypes,
-        ingredients: e.analyzedInstructions[0]?.steps.map((e) =>
-          e.ingredients.map((el) => el.name)
-        ),
-
-        aggregateLikes: e.aggregateLikes,
-        readyInMinutes: e.readyInMinutes,
-      };
-    });
-    return apiData;
-  } catch (error) {
-    console.log(error);
-  }
-};
 
 const getDbInfo = async () => {
-  let dbRecipes = await Recipe.findAll({
+  const dbRecipes = await Recipe.findAll({
     include: {
       model: Diet,
       attributes: ["title"],
@@ -43,29 +11,36 @@ const getDbInfo = async () => {
     },
   });
 
-  return dbRecipes.map((e) => {
-    return {
-      title: e.title,
-      id: e.id,
-      summary: e.summary,
-      steps: e.steps,
-      spoonacularScore: e.spoonacularScore,
-      healthScore: e.healthScore,
-      diets: e.diets.map((e) => e.title),
-      image: e.image,
-      createdInDb: e.createdInDb,
-    };
-  });
+  return dbRecipes.map((e) => ({
+    title: e.title,
+    titleEs: e.titleEs,
+    id: e.id,
+    spoonacularId: e.spoonacularId,
+    summary: e.summary,
+    summaryEs: e.summaryEs,
+    steps: e.steps || [],
+    ingredients: e.ingredients || [],
+    spoonacularScore: e.spoonacularScore,
+    healthScore: e.healthScore,
+    diets: (e.diets || []).map((diet) => diet.title),
+    image: e.image,
+    dishTypes: e.dishTypes || [],
+    aggregateLikes: e.aggregateLikes,
+    readyInMinutes: e.readyInMinutes,
+    servings: e.servings,
+    vegetarian: e.vegetarian,
+    vegan: e.vegan,
+    glutenFree: e.glutenFree,
+    dairyFree: e.dairyFree,
+    createdInDb: e.createdInDb,
+  }));
 };
 
 const getAllRecipes = async () => {
-  const apiData = await getApiInfo();
-  const dbInfo = await getDbInfo();
-  const infoTotal = apiData.concat(dbInfo);
-  return infoTotal;
+  console.log("Consultando recetas desde PostgreSQL...");
+  return await getDbInfo();
 };
 
 module.exports = {
   getAllRecipes,
-  getApiInfo,
 };

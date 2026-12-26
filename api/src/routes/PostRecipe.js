@@ -1,56 +1,69 @@
+
 const { Router } = require("express");
-const { Diet, Recipe, DishType } = require("../db");
+const { Diet, Recipe } = require("../db");
+
 const router = Router();
 
 router.post("/", async (req, res) => {
   try {
-    let {
+    const {
       title,
       summary,
       spoonacularScore,
       healthScore,
       steps,
-      diets,
+      diets = [],
       image,
-      dishTypes,
     } = req.body;
 
-    let recipeCreated = await Recipe.create({
-      title,
+    // Validar los campos obligatorios antes de crear la receta
+    if (!title || !title.trim()) {
+      return res.status(400).json({
+        error: "Debe ingresar el título para la receta",
+      });
+    }
+
+    if (!summary || !summary.trim()) {
+      return res.status(400).json({
+        error: "Debe ingresar un resumen para la receta",
+      });
+    }
+
+    if (!Array.isArray(diets)) {
+      return res.status(400).json({
+        error: "El campo diets debe ser una lista",
+      });
+    }
+
+    // Crear la receta
+    const recipeCreated = await Recipe.create({
+      title: title.trim(),
       summary,
-      spoonacularScore,
-      healthScore,
+      spoonacularScore:
+        spoonacularScore === "" ? null : spoonacularScore,
+      healthScore: healthScore === "" ? null : healthScore,
       steps,
       image,
     });
-    //console.log("DIETSS", diets);
 
-    diets.forEach(async (e) => {
-      let dietDb = await Diet.findAll({
-        where: { title: e },
-      });
-      if (!title)
-        return res
-          .status(400)
-          .send({ error: "Debe ingresar el título para la receta" });
-      if (!summary)
-        return res
-          .status(400)
-          .send({ error: "Debe ingresar un summary del receta" });
-      await recipeCreated.addDiets(dietDb);
-      //console.log("acaaaaa", dietDb);
-    });
-    dishTypes.forEach(async (e) => {
-      let dishTypeDb = await DishType.findAll({
-        where: { title: e },
-      });
-      await recipeCreated.addDishTypes(dishTypeDb);
-      //console.log("acaaaaa", dietDb);
+    // Buscar y asociar las dietas seleccionadas
+    const dietRecords = await Diet.findAll({
+      where: {
+        title: diets,
+      },
     });
 
-    res.json("Receta creada", recipeCreated);
+    await recipeCreated.addDiets(dietRecords);
+
+    return res.status(201).json(recipeCreated);
+
   } catch (error) {
-    console.log("ERROR,", error);
+    console.error("Error al crear receta:", error);
+
+    return res.status(500).json({
+      error: "No se pudo crear la receta",
+    });
   }
 });
+
 module.exports = router;

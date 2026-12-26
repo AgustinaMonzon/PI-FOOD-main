@@ -1,196 +1,276 @@
-![HenryLogo](https://d31uz8lwfmyn8g.cloudfront.net/Assets/logo-henry-white-lg.png)
+#🥗PiFood
 
-# Individual Project - Henry Food
+**Aplicación web para explorar, buscar, filtrar y crear recetas de cocina.**
 
-<p align="right">
-  <img height="200" src="./cooking.png" />
-</p>
-<div >
-<h1>Project screens</h1>
-<h3>.Landing page</h3>
- <img src="./landinPage.jpeg">
-<h3>.Home</h3>
-</h3>
- <img src="./home.jpeg"/>
-<h3>.Detail page</h3>
- <img src="./detail.jpeg"/>
-<h3>.Form page</h3>
- <img src="./crearReceta.jpeg"/>
-</div>
+PediFood es una aplicación desarrollada con React y Redux en el frontend, y Node.js, Express, Sequelize y PostgreSQL en el backend. Permite descubrir recetas, consultar sus detalles, aplicar filtros y cargar nuevas preparaciones.
 
-## Objetivos del Proyecto
+El proyecto nació como trabajo práctico integrador del bootcamp Henry y posteriormente continuó con mejoras personales en el diseño, la organización de los datos y la funcionalidad de la aplicación.
 
-- Construir una App utlizando React, Redux, Node y Sequelize.
-- Afirmar y conectar los conceptos aprendidos en la carrera.
-- Aprender mejores prácticas.
-- Aprender y practicar el workflow de GIT.
-- Usar y practicar testing.
+---
 
-## Horarios y Fechas
+## 📸 Capturas de pantalla
 
-El proyecto tendrá una duración máxima de tres semanas. En el caso de que completan todas las tareas antes de dicho lapso podrán avisar a su Instructor para coordinar una fecha de presentación del trabajo (DEMO).
+### Landing Page
 
-## Comenzando
+![Landing Page](./landinPage.jpeg)
 
- 1. Forkear el repositorio para tener una copia del mismo en sus cuentas
- 2. Clonar el repositorio en sus computadoras para comenzar a trabajar
+### Inicio – Exploración de recetas
 
-Tendrán un `boilerplate` con la estructura general tanto del servidor como de cliente.
+![Home](./home.png)
 
-__IMPORTANTE:__ Es necesario contar minimamente con la última versión estable de Node y NPM. Asegurarse de contar con ella para poder instalar correctamente las dependecias necesarias para correr el proyecto.
+### Detalle de una receta
 
-Actualmente las versiónes necesarias son:
+![Detalle](./detail.png)
 
-- __Node__: 12.18.3 o mayor
-- __NPM__: 6.14.16 o mayor
+### Creación de recetas
 
-Para verificar que versión tienen instalada:
+![Crear receta](./crearReceta.png)
 
-```bash
-node -v
-npm -v
+---
+
+## 🎯 Origen y propósito del proyecto
+
+PediFood tiene su origen en el proyecto individual **Henry Food**, realizado como parte de la formación Full Stack Developer de Henry.
+
+El objetivo original era desarrollar una aplicación que permitiera consultar recetas provenientes de una API externa, buscar por nombre, filtrar por dietas, ordenar resultados y crear recetas propias.
+
+A partir de esa primera versión, continué trabajando en el proyecto para mejorar su presentación visual, ampliar la información almacenada y modificar la arquitectura del backend para utilizar PostgreSQL como fuente principal de datos.
+
+Este proceso me permitió seguir practicando integración entre frontend y backend, manejo de estados, consultas a bases de datos, organización de información y desarrollo de interfaces.
+
+## ✨ Funcionalidades
+
+### Exploración de recetas
+
+- Visualización de recetas disponibles.
+- Búsqueda de recetas por nombre.
+- Paginación de resultados.
+- Filtros por tipo de dieta y categoría de plato.
+- Ordenamiento alfabético.
+- Ordenamiento por puntuación de salud y cantidad de likes.
+
+### Detalle de recetas
+
+- Visualización de imágenes y descripciones.
+- Información sobre tiempos de preparación y porciones, cuando está disponible.
+- Consulta de ingredientes y pasos de preparación.
+- Información sobre puntuaciones y características de las recetas.
+- Presentación de dietas y categorías asociadas.
+- Visualización de información traducida cuando está disponible.
+
+### Creación de recetas
+
+- Formulario para cargar recetas propias.
+- Ingreso de título, imagen y descripción.
+- Carga de puntuaciones.
+- Selección de tipos de dieta.
+- Carga de pasos de preparación.
+
+## 🛠️ Tecnologías utilizadas
+
+### Frontend
+
+- React 17
+- React Router DOM 5
+- Redux
+- React Redux
+- Redux Thunk
+- Axios
+- JavaScript
+- HTML
+- CSS
+
+### Backend
+
+- Node.js
+- Express
+- Sequelize
+- PostgreSQL
+- Axios
+- dotenv
+
+### Fuente de datos
+
+- Spoonacular API: utilizada para obtener información inicial y complementar los datos de las recetas.
+
+## 📁 Estructura del proyecto
+
+```text
+PI-FOOD-main/
+│
+├── api/
+│   ├── data/
+│   │   └── recetas.json
+│   ├── src/
+│   │   ├── Controladoras/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── app.js
+│   │   └── db.js
+│   ├── importarRecetas.js
+│   ├── recuperarDatosSpoonacular.js
+│   ├── prepararTraducciones.js
+│   ├── importarTraducciones.js
+│   ├── index.js
+│   └── package.json
+│
+├── client/
+│   ├── src/
+│   │   ├── actions/
+│   │   ├── components/
+│   │   ├── reducer/
+│   │   ├── store/
+│   │   ├── App.css
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+│
+├── landinPage.jpeg
+├── home.png
+├── detail.png
+├── crearReceta.png
+├── cooking.png
+├── .gitignore
+└── README.md
 ```
 
-__ACLARACIÓN:__ Las dependencias actuales se encuentran en las versiones que venimos trabajando durante el bootcamp.
+## 🗄️ Base de datos
 
-Versiones:
+El backend utiliza PostgreSQL y Sequelize para gestionar la información.
 
-- __react__: 17.0.1
-- __react-dom__: 17.0.1
-- __react-router-dom__: 5.2.0
-- __redux__: 4.0.5
-- __react-redux__: 7.2.3
+Los modelos principales son:
 
-Está permitido, __bajo su responsabilidad__, actualizar las dependencias a versiones más actuales.
+- **Recipe:** almacena los datos de las recetas, incluyendo título, descripción, imagen, puntuaciones, ingredientes, pasos y características.
+- **Diet:** almacena los tipos de dieta.
+- **Relación Recipe-Diet:** permite asociar varias dietas a una receta y varias recetas a una dieta.
 
-> __IMPORTANTE:__ Versiones mas actuales podrían presentar configuraciones diferentes respecto a las versiones en las que venimos trabajando durante el bootcamp.
+Las recetas se consultan desde PostgreSQL, que funciona como fuente principal de datos de la aplicación. De esta manera, no es necesario realizar una consulta a Spoonacular cada vez que el usuario navega por el sitio.
 
-## BoilerPlate
+## 🔌 Endpoints principales
 
-El boilerplate cuenta con dos carpetas: `api` y `client`. En estas carpetas estará el código del back-end y el front-end respectivamente.
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/recipes` | Obtiene todas las recetas. |
+| GET | `/recipes?name=pasta` | Busca recetas por nombre. |
+| GET | `/recipes/:id` | Busca recetas por identificador. |
+| GET | `/types` | Obtiene los tipos de dieta. |
+| POST | `/recipe` | Crea una receta nueva. |
 
-En `api` crear un archivo llamado: `.env` que tenga la siguiente forma:
+El backend se ejecuta por defecto en el puerto `3001`.
+
+## ⚙️ Instalación y ejecución local
+
+### Requisitos previos
+
+- Node.js 18 o superior.
+- npm.
+- PostgreSQL.
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/AgustinaMonzon/PI-FOOD-main.git
+cd PI-FOOD-main
+```
+
+### 2. Crear y configurar la base de datos
+
+Crear una base de datos PostgreSQL llamada `food`.
+
+Dentro de la carpeta `api`, crear un archivo `.env` con las credenciales correspondientes:
 
 ```env
-DB_USER=usuariodepostgres
-DB_PASSWORD=passwordDePostgres
+DB_USER=tu_usuario
+DB_PASSWORD=tu_contraseña
 DB_HOST=localhost
 ```
 
-Reemplazar `usuariodepostgres` y `passwordDePostgres` con tus propias credenciales para conectarte a postgres. Este archivo va ser ignorado en la subida a github, ya que contiene información sensible (las credenciales).
+También se puede utilizar `DATABASE_URL` para configurar la conexión mediante una URL de PostgreSQL.
 
-Adicionalmente será necesario que creen desde psql una base de datos llamada `food`
+**Importante:** el archivo `.env` contiene información privada y no debe subirse al repositorio.
 
-El contenido de `client` fue creado usando: Create React App.
+### 3. Instalar las dependencias del backend
 
-## Enunciado
+Desde la raíz del proyecto:
 
-La idea general es crear una aplicación en la cual se puedan ver distintas recetas de comida junto con información relevante de las mismas utilizando la api externa [spoonacular](https://spoonacular.com/food-api) y a partir de ella poder, entre otras cosas:
+```bash
+cd api
+npm install
+```
 
-- Buscar recetas
-- Filtrarlos / Ordenarlos
-- Crear nuevas recetas propias
+### 4. Sincronizar la base de datos e iniciar el backend
 
-__IMPORTANTE__: Para poder utilizar esta API externa es necesario crearse una cuenta para obtener una API Key que luego debera ser incluida en todos los request que hagamos a spoonacular simplemente agregando `?apiKey={YOUR_API_KEY}` al final de cada endpoint. Agregar la clave en el archivo `.env` para que la misma no se suba al repositorio por cuestiones de seguridad y utilizarla desde allí. Por otro lado tienen un límite de requests por día por lo que usenlos con cuidado!
+```bash
+npm start
+```
 
-__IMPORTANTE__: Para las funcionalidades de filtrado y ordenamiento NO pueden utilizar los endpoints de la API externa que ya devuelven los resultados filtrados u ordenados sino que deben realizarlo ustedes mismos. En particular alguno de los ordenamientos o filtrados debe si o si realizarse desde el frontend.
+Al iniciar, Sequelize sincroniza los modelos con PostgreSQL y crea las tablas necesarias sin eliminar los datos existentes.
 
-### Únicos Endpoints/Flags que pueden utilizar
+El servidor queda disponible en:
 
-- GET <https://api.spoonacular.com/recipes/complexSearch>
-  - Para obtener mayor información sobre las recetas, como por ejemplo el tipo de dieta deben agregar el flag `&addRecipeInformation=true` a este endpoint
-  - Para los tipos de dieta deben tener en cuenta las propiedades vegetarian, vegan, glutenFree por un lado y también analizar las que se incluyan dentro de la propiedad `diets`
-- GET <https://api.spoonacular.com/recipes/{id}/information>
+`http://localhost:3001`
 
-### Requerimientos mínimos
+Para realizar la importación inicial de recetas, detener el servidor después de que la sincronización haya finalizado.
 
-A continuación se detallaran los requerimientos mínimos para la aprobación del proyecto individial. Aquellos que deseen agregar más funcionalidades podrán hacerlo. En cuanto al diseño visual no va a haber wireframes ni prototipos prefijados sino que tendrán libertad de hacerlo a su gusto pero tienen que aplicar los conocimientos de estilos vistos en el curso para que quede agradable a la vista.
+### 5. Importar las recetas iniciales
 
-__IMPORTANTE__: No se permitirá utilizar librerías externas para aplicar estilos a la aplicación. Tendrán que utilizar CSS con algunas de las opciones que vimos en dicha clase (CSS puro, CSS Modules o Styled Components)
+Desde la carpeta `api`, ejecutar:
 
-#### Tecnologías necesarias
+```bash
+node importarRecetas.js
+```
 
-- [ ] React
-- [ ] Redux
-- [ ] Express
-- [ ] Sequelize - Postgres
+El script lee las recetas del archivo `api/data/recetas.json`, las registra en PostgreSQL y crea las asociaciones correspondientes con sus dietas.
 
-## Frontend
+Esta importación inicial debe realizarse una vez sobre la base de datos.
 
-Se debe desarrollar una aplicación de React/Redux que contenga las siguientes pantallas/rutas.
+### 6. Volver a iniciar el backend
 
-__Pagina inicial__: deben armar una landing page con
+```bash
+npm start
+```
 
-- [ ] Alguna imagen de fondo representativa al proyecto
-- [ ] Botón para ingresar al home (`Ruta principal`)
+### 7. Instalar e iniciar el frontend
 
-__Ruta principal__: debe contener
+Abrir otra terminal, volver a la carpeta raíz del proyecto y ejecutar:
 
-- [ ] Input de búsqueda para encontrar recetas por nombre
-- [ ] Área donde se verá el listado de recetas. Deberá mostrar su:
-  - Imagen
-  - Nombre
-  - Tipo de dieta (vegetariano, vegano, apto celíaco, etc)
-- [ ] Botones/Opciones para filtrar por por tipo de dieta
-- [ ] Botones/Opciones para ordenar tanto ascendentemente como descendentemente las recetas por orden alfabético y por health score (nivel de comida saludable).
-- [ ] Paginado para ir buscando y mostrando las siguientes recetas, 9 recetas por pagina, mostrando las primeros 9 en la primer pagina.
+```bash
+cd client
+npm install
+npm start
+```
 
-__IMPORTANTE__: Dentro de la Ruta Principal se deben mostrar tanto las recetas traidas desde la API como así también las de la base de datos. Debido a que en la API existen alrededor de 5 mil recetas, por cuestiones de performance pueden tomar la simplificación de obtener y paginar las primeras 100.
+La aplicación estará disponible en:
 
-__Ruta de detalle de receta__: debe contener
+`http://localhost:3000`
 
-- [ ] Los campos mostrados en la ruta principal para cada receta (imagen, nombre, tipo de plato y tipo de dieta)
-- [ ] Resumen del plato
-- [ ] Nivel de "comida saludable" (health score)
-- [ ] Paso a paso
+## 🔄 Procesamiento y enriquecimiento de datos
 
-__Ruta de creación de recetas__: debe contener
+El proyecto incluye scripts para trabajar con la información de las recetas:
 
-- [ ] Un formulario __controlado con JavaScript__ con los siguientes campos:
-  - Nombre
-  - Resumen del plato
-  - Nivel de "comida saludable" (health score)
-  - Paso a paso
-- [ ] Posibilidad de seleccionar/agregar uno o más tipos de dietas
-- [ ] Botón/Opción para crear una nueva receta
+- **importarRecetas.js:** importa las recetas iniciales desde el archivo JSON.
+- **recuperarDatosSpoonacular.js:** consulta Spoonacular para complementar información, como ingredientes y pasos de preparación. Requiere una clave de API configurada mediante la variable de entorno `SPOONACULAR_API_KEY`.
+- **prepararTraducciones.js:** prepara un archivo con recetas pendientes de traducción.
+- **importarTraducciones.js:** incorpora las traducciones disponibles a la base de datos.
 
-> Es requisito que el formulario de creación esté validado con JavaScript y no sólo con validaciones HTML. Pueden agregar las validaciones que consideren. Por ejemplo: Que el nombre de la receta no pueda contener símbolos, que el health score no pueda exceder determinado valor, etc.
+Estos procesos son complementarios. La importación inicial permite cargar las recetas y comenzar a trabajar con los datos almacenados.
 
-## Base de datos
+## 🚧 Estado actual del proyecto
 
-El modelo de la base de datos deberá tener las siguientes entidades (Aquellas propiedades marcadas con asterisco deben ser obligatorias):
+PiFood se encuentra en desarrollo y funciona en entorno local.
 
-- [ ] Receta con las siguientes propiedades:
-  - ID: *
-  - Nombre *
-  - Resumen del plato *
-  - Nivel de "comida saludable" (health score)
-  - Paso a paso
-- [ ] Tipo de dieta con las siguientes propiedades:
-  - ID
-  - Nombre
+Actualmente no cuenta con un despliegue público. Se continúa trabajando en mejoras de experiencia de usuario, validaciones, tratamiento de errores, traducciones y organización de los datos.
 
-La relación entre ambas entidades debe ser de muchos a muchos ya que una receta puede ser parte de varios tipos de dieta en simultaneo y, a su vez, un tipo de dieta puede contener múltiples recetas distintas. Un ejemplo tomado de la API sería el `Strawberry Mango Green Tea Limeade` que es vegetariano, vegano y apto para celíacos, todo al mismo tiempo. Pero a su vez existen otras recetas para vegetarianos.
+## 🚀 Próximas mejoras
 
-__IMPORTANTE__: Pensar como modelar los IDs de las recetas en la base de datos. Existen distintas formas correctas de hacerlo pero tener en cuenta que cuando hagamos click en alguna receta, esta puede provenir de la API o de la Base de Datos por lo que cuando muestre su detalle no debería haber ambigüedad en cual se debería mostrar. Por ejemplo si en la API la receta `Strawberry Mango Green Tea Limeade` tiene id = 1 y en nuestra base de datos creamos una nueva receta `Medialunas de Manteca` con id = 1, ver la forma de diferenciarlas cuando querramos acceder al detalle de la misma.
+- Mejorar las validaciones y respuestas del formulario de creación.
+- Incorporar estados de carga y mensajes de error más claros.
+- Optimizar la experiencia en dispositivos móviles.
+- Ampliar y completar las traducciones.
+- Mejorar la documentación y las pruebas.
+- Configurar el despliegue del frontend y backend.
 
-## Backend
+---
 
-Se debe desarrollar un servidor en Node/Express con las siguientes rutas:
-
-__IMPORTANTE__: No está permitido utilizar los filtrados, ordenamientos y paginados brindados por la API externa, todas estas funcionalidades tienen que implementarlas ustedes.
-
-- [ ] __GET /recipes?name="..."__:
-  - Obtener un listado de las recetas que contengan la palabra ingresada como query parameter
-  - Si no existe ninguna receta mostrar un mensaje adecuado
-- [ ] __GET /recipes/{idReceta}__:
-  - Obtener el detalle de una receta en particular
-  - Debe traer solo los datos pedidos en la ruta de detalle de receta
-  - Incluir los tipos de dieta asociados
-- [ ] __POST /recipes__:
-  - Recibe los datos recolectados desde el formulario controlado de la ruta de creación de recetas por body
-  - Crea una receta en la base de datos relacionada con sus tipos de dietas.
-- [ ] __GET /diets__:
-  - Obtener todos los tipos de dieta posibles
-  - En una primera instancia, cuando no exista ninguno, deberán precargar la base de datos con los tipos de datos indicados por spoonacular [acá](https://spoonacular.com/food-api/docs#Diets)
-
+**PiFood**
+Proyecto académico de Henry, continuado y mejorado de manera personal.
